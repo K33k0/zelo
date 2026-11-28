@@ -6,7 +6,7 @@ Security fixes target the latest published Zelo release and the current `main` b
 
 ## Report privately
 
-Use [GitHub's private vulnerability reporting](https://github.com/K33k0/zelo/security/advisories/new). If that is unavailable, email [the maintainer](mailto:keewynne90@gmail.com) with the subject "Zelo security report".
+Use [GitHub's private vulnerability reporting](https://github.com/K33k0/zelo/security/advisories/new). If that is unavailable, email [the maintainer](mailto:hello@forthewynne.uk) with the subject "Zelo security report".
 
 Include the app version, Android/WebView version where relevant, steps to reproduce, and the expected impact. Use a minimal synthetic example. Do not send passwords, private signing keys, real family progress or full backups unless specifically necessary and agreed privately. Do not open a public issue with exploit details before the maintainer has had an opportunity to investigate. There is no paid bug bounty or guaranteed response time.
 

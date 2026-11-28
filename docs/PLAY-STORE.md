@@ -8,7 +8,7 @@ Making the repository public does not make the source open source. LICENSE reser
 
 ## Recommended sequence
 
-1. Create and verify your Google Play developer account under your intended publishing identity. Decide whether ecletra is a personal trading name or a business publisher, and choose the public support contact and website.
+1. Create and verify your Google Play developer account under your intended publishing identity. Decide whether For The Wynne is a personal trading name or a business publisher, and choose the public support contact and website.
 2. Decide how you will charge before the first public Play listing: paid download, or a free app with paid features. Google permits paid-to-free changes but does not allow changing the same published free app to paid. Do not publish a free listing as a placeholder if you intend to charge for the download.
 3. Choose the permanent production application ID after confirming the publishing identity. A separate production package keeps the current personal APK and future store app distinct. Users would transfer progress using Zelo's export/restore rather than installing a differently signed store build over the personal app. Do not blindly change the current package or key.
 4. Enroll the new app in **Play App Signing**, letting Google manage the production app signing key. Create a separate upload key for submitting Android App Bundles. The upload key is not the key that signs APKs delivered by Google. Keep an offline backup and use environment-scoped CI secrets only when the production build path is implemented.
