@@ -2,7 +2,7 @@
 
 **Turn effort into progress.** An offline Android challenge planner built around the question: “What do I need to do today to finish on time?”
 
-**Current version: 2.4.0.** Editable log times and effort by time of day are described in [the 2.4.0 notes](RELEASE-2.4.0.md).
+**Current version: 2.4.1.** Remaining-effort amounts now round up to whole units; see [the 2.4.1 notes](RELEASE-2.4.1.md). Editable log times arrived in [2.4.0](RELEASE-2.4.0.md).
 
 **2.3.2:** Recovery, backwards-clock handling and capacity-aware calendar fixes are described in [the 2.3.2 notes](RELEASE-2.3.2.md).
 
