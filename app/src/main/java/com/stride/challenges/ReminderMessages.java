@@ -68,7 +68,7 @@ public final class ReminderMessages {
         java.util.regex.Matcher.quoteReplacement(
           matcher.group().equals("{name}")
             ? item.optString("name")
-            : GoalEngine.number(state.due) + " " + item.optString("unit")
+            : GoalEngine.remaining(state.due, item.optString("unit")) + " " + item.optString("unit")
         )
       );
     matcher.appendTail(result);

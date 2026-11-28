@@ -89,6 +89,26 @@ public final class GoalEngine {
       .toPlainString();
   }
 
+  public static boolean fractionalUnit(String unit) {
+    return (
+      unit != null &&
+      unit
+        .trim()
+        .matches(
+          "(?i)(km|kms|kilomet(re|er)s?|mi|miles?|hours?|hrs?|h|kg|kgs|kilos?|lbs?|pounds?|litres?|liters?|l)"
+        )
+    );
+  }
+
+  /** Remaining effort rounded up: one decimal for fractional units, whole otherwise. */
+  public static String remaining(double n, String unit) {
+    double scale = fractionalUnit(unit) ? 10 : 1;
+    double value = Math.ceil((n - 1e-9) * scale) / scale;
+    return java.math.BigDecimal.valueOf(value == 0 ? 0 : value)
+      .stripTrailingZeros()
+      .toPlainString();
+  }
+
   public static double quickAmount(JSONObject c) {
     String text = (c.optString("unit") + " " + c.optString("name")).toLowerCase(
       java.util.Locale.ROOT

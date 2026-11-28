@@ -133,7 +133,7 @@ public class ZeloWidget extends AppWidgetProvider {
                 ? "No session scheduled today"
                 : s.due <= 0
                   ? "Today’s work is done"
-                  : GoalEngine.number(s.due) + " " + unit + " left today"
+                  : GoalEngine.remaining(s.due, unit) + " " + unit + " left today"
         );
         v.setProgressBar(R.id.widget_progress, 100, (int) (s.progress * 100), false);
         double amount = GoalEngine.quickAmount(choice);
