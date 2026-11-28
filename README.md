@@ -1,4 +1,4 @@
-# Zelo · by ecletra
+# Zelo · by For The Wynne
 
 **Turn effort into progress.** An offline Android challenge planner built around the question: “What do I need to do today to finish on time?”
 
@@ -55,7 +55,7 @@ Also includes editable dated logs with notes, delete confirmations, activity fil
 
 ## Design
 
-The supplied Ecletra Brand Guidelines v1.2 informed the charcoal background, indigo primary controls, violet/lavender highlights, selective pink accents, local Inter typeface, and direct copy. The publisher credit appears in the header, settings, footer, and widget. The Z product icon is separate from the Ecletra ribbon; no substitute ribbon artwork has been invented. Inter’s OFL license is bundled at `app/src/main/assets/www/fonts/OFL.txt`.
+The Ecletra Brand Guidelines v1.2 (the brand now known as For The Wynne) informed the charcoal background, indigo primary controls, violet/lavender highlights, selective pink accents, local Inter typeface, and direct copy. The publisher credit appears in the header, settings, footer, and widget. The Z product icon is separate from the Ecletra ribbon; no substitute ribbon artwork has been invented. Inter’s OFL license is bundled at `app/src/main/assets/www/fonts/OFL.txt`.
 
 Naming shortlist considered: **Kairo** (Kairos, opportunity), **Protea** (Proteus, adaptability and a link to Ecletra’s origin), and **Zelo** (Zelos, zeal and emulation). Zelo was selected by the user.
 

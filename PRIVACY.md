@@ -1,6 +1,6 @@
 # Zelo privacy policy
 
-Effective date: 13 November 2026. Maintainer: Kieran Wynne, publishing as ecletra.
+Effective date: 13 November 2026. Maintainer: Kieran Wynne, publishing as For The Wynne. This policy is also published at https://forthewynne.uk/privacy/zelo/.
 
 This policy describes the current Android app and browser preview. Future store versions or paid features may require an updated policy before they are introduced.
 
@@ -30,6 +30,6 @@ Clearing Android app data or uninstalling removes local app data. Clearing the p
 
 ## Questions and reports
 
-For privacy questions, contact [Kieran Wynne](mailto:keewynne90@gmail.com). If you email a backup or diagnostic details, you are choosing to disclose that information; send only what is needed. Do not post personal progress or backup files in public GitHub issues. Security vulnerabilities can be reported privately using [the security reporting instructions](SECURITY.md).
+For privacy questions, contact [Kieran Wynne](mailto:hello@forthewynne.uk). If you email a backup or diagnostic details, you are choosing to disclose that information; send only what is needed. Do not post personal progress or backup files in public GitHub issues. Security vulnerabilities can be reported privately using [the security reporting instructions](SECURITY.md).
 
 The maintainer does not receive a child's challenge data merely because the child uses the app. The same local-storage, optional-backup and visible-reminder behavior applies to every user. No claims about suitability for a particular age or medical use are made here.
