@@ -93,3 +93,13 @@ test('current week does not call future scheduled days missed', () => {
   assert.equal(r.nextRemainingSessions, 5);
   assert.equal(r.nextAvailableSessions, 5);
 });
+
+test('remaining effort rounds up to whole units, or one decimal for fractional units', () => {
+  assert.equal(roundUp(214.69, 'reps'), 215);
+  assert.equal(roundUp(81.12, 'pages'), 82);
+  assert.equal(roundUp(40, 'pages'), 40);
+  assert.equal(roundUp(3.21, 'km'), 3.3);
+  assert.equal(roundUp(1.25, 'hours'), 1.3);
+  assert.equal(roundUp(214.691), 214.7);
+  assert.equal(fmt(roundUp(0, 'reps')), '0');
+});

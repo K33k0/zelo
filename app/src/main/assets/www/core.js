@@ -10,8 +10,16 @@ export const fmt = (n) =>
   new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(
     Math.abs(n) < 0.005 ? 0 : n,
   );
-export const roundUp = (n) => {
-  const value = Math.ceil((n - 1e-9) * 100) / 100;
+// Units people naturally log in fractions keep one decimal; everything else is whole.
+export const fractionalUnit = (unit) =>
+  /^(km|kms|kilomet(re|er)s?|mi|miles?|hours?|hrs?|h|kg|kgs|kilos?|lbs?|pounds?|litres?|liters?|l)$/i.test(
+    String(unit ?? '').trim(),
+  );
+// Round remaining effort up so finishing the shown number keeps you on plan.
+// Without a unit, rounds up to two decimals.
+export const roundUp = (n, unit) => {
+  const scale = unit === undefined ? 100 : fractionalUnit(unit) ? 10 : 1;
+  const value = Math.ceil((n - 1e-9) * scale) / scale;
   return value === 0 ? 0 : value;
 };
 const nonNegative = (n) => (n <= 1e-9 ? 0 : Math.max(0, n));
@@ -250,12 +258,12 @@ export function catchup(c, end = c.end, date = today()) {
     futurePlan = allocate(next, Math.max(0, s.remaining - s.due), future);
   return {
     end,
-    perSession: roundUp(s.todayTarget || s.needed),
-    todayRemaining: roundUp(s.due),
+    perSession: roundUp(s.todayTarget || s.needed, c.unit),
+    todayRemaining: roundUp(s.due, c.unit),
     sessions: s.remainingDays,
     remaining: s.remaining,
     shortfall: futurePlan.shortfall,
-    future: future.map((d) => ({ date: d, amount: roundUp(futurePlan.amounts[d]) })),
+    future: future.map((d) => ({ date: d, amount: roundUp(futurePlan.amounts[d], c.unit) })),
   };
 }
 export function suggestedDeadline(c, date = today()) {
@@ -354,8 +362,8 @@ export function weeklyReview(c, date = today()) {
     nextAvailableSessions: Math.min(nextRemainingSessions, nextOpenDates),
     nextMissed: Math.max(0, nextRemainingSessions - nextOpenDates),
     nextTrainingDays: nextDates.filter((d) => d >= date).length,
-    nextRemaining: roundUp(nextRemaining),
-    todayRemaining: roundUp(s.due),
+    nextRemaining: roundUp(nextRemaining, c.unit),
+    todayRemaining: roundUp(s.due, c.unit),
     ended: c.end < date,
   };
 }
