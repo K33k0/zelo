@@ -57,6 +57,8 @@ public class MainActivity extends Activity {
 
   private final java.util.concurrent.ExecutorService fileIo =
     java.util.concurrent.Executors.newSingleThreadExecutor();
+  private static final java.util.concurrent.ExecutorService updateIo =
+    java.util.concurrent.Executors.newSingleThreadExecutor();
 
   private void openExternal(String address) {
     try {
@@ -114,6 +116,8 @@ public class MainActivity extends Activity {
     getWindow().getDecorView().setSystemUiVisibility(0);
     ReminderReceiver.channel(this);
     active = new java.lang.ref.WeakReference<>(this);
+    AppUpdater.listener = status ->
+      resultToWeb("window.updateStatus && window.updateStatus(" + status + ")");
     android.content.IntentFilter clockFilter = new android.content.IntentFilter();
     clockFilter.addAction(Intent.ACTION_DATE_CHANGED);
     clockFilter.addAction(Intent.ACTION_TIME_CHANGED);
@@ -252,6 +256,52 @@ public class MainActivity extends Activity {
           )
         )
       );
+    }
+
+    @JavascriptInterface
+    public void shareImage(String base64Png, String text) {
+      if (base64Png == null || base64Png.length() > 12_000_000) return;
+      fileIo.execute(() -> {
+        try {
+          byte[] png = android.util.Base64.decode(base64Png, android.util.Base64.DEFAULT);
+          String caption = text == null ? "" : text.substring(0, Math.min(text.length(), 500));
+          runOnUiThread(() -> {
+            try {
+              ShareProvider.share(MainActivity.this, png, caption);
+            } catch (Exception e) {
+              android.util.Log.w("Zelo", "Share failed", e);
+              resultToWeb("window.shareFailed && window.shareFailed()");
+            }
+          });
+        } catch (Exception e) {
+          resultToWeb("window.shareFailed && window.shareFailed()");
+        }
+      });
+    }
+
+    @JavascriptInterface
+    public String updateInfo() {
+      return AppUpdater.info(MainActivity.this).toString();
+    }
+
+    @JavascriptInterface
+    public void checkForUpdates() {
+      updateIo.execute(() -> AppUpdater.check(getApplicationContext(), true));
+    }
+
+    @JavascriptInterface
+    public void installUpdate() {
+      updateIo.execute(() -> AppUpdater.install(getApplicationContext()));
+    }
+
+    @JavascriptInterface
+    public void skipUpdate(String version) {
+      if (version != null && version.length() < 32) AppUpdater.skip(MainActivity.this, version);
+    }
+
+    @JavascriptInterface
+    public void setAutoUpdateCheck(boolean enabled) {
+      AppUpdater.setAutoCheck(MainActivity.this, enabled);
     }
 
     @JavascriptInterface
@@ -405,6 +455,7 @@ public class MainActivity extends Activity {
     if (web != null) web.onResume();
     BackupService.schedule(this, false);
     refreshClock();
+    AppUpdater.maybeAutoCheck(this, updateIo);
   }
 
   @Override
@@ -427,7 +478,10 @@ public class MainActivity extends Activity {
     dayHandler.removeCallbacks(dayRefresh);
     unregisterReceiver(clockReceiver);
     fileIo.shutdownNow();
-    if (active.get() == this) active.clear();
+    if (active.get() == this) {
+      active.clear();
+      AppUpdater.listener = null;
+    }
     if (web != null) web.destroy();
     super.onDestroy();
   }

@@ -48,6 +48,10 @@ The example matches the prepared 2.3.2 version. Creating the tag publishes a Git
 
 Download the APK from Releases, export your progress as a precaution, then install it over the existing app. Application ID and signing certificate are unchanged. Releases use a non-debuggable build with the same personal signing key.
 
+## In-app updates
+
+GitHub-installed apps check `releases/latest` at most every twelve hours and offer an update when its `vX.Y.Z` tag is newer than the installed `versionName`. The updater needs the release to keep its current shape: a non-draft, non-prerelease release whose tag starts with `v`, with assets named exactly `zelo-X.Y.Z.apk` and `SHA256SUMS.txt`. The download must match the checksum and be signed by the installed app's certificate. Prereleases are never offered, so mark a release as a pre-release to test it without updating everyone. Installs from Google Play never use the GitHub updater.
+
 ## Failed runs
 
 Open Actions for logs and downloadable reports. Correct failing tests or SDK setup on main before tagging. Do not move a published version tag to different source. If publication fails after creating a release, inspect the existing release and its assets before retrying; the workflow deliberately refuses to overwrite an existing release. A new change should get a new version and higher Android version code.

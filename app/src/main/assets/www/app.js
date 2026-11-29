@@ -683,7 +683,7 @@ function detail() {
     (x) => (x.seriesId || x.id) === (c.seriesId || c.id) && x.unit === c.unit && x.mode === c.mode,
   );
   const personalBest = Math.max(0, ...family.flatMap((x) => Object.values(stats(x).byDay)));
-  main.innerHTML = `<button class="back" data-action="back">← Your challenges</button><div class="detail-head"><div><div class="eyebrow">${daily ? 'STRICT SESSIONS' : 'FLEXIBLE TOTAL'} / ${s.status}</div><h1>${esc(c.name)}</h1><p>${dateRange(c)} · ${scheduleLabel(c)}</p></div><button class="secondary" data-edit="${esc(c.id)}">Edit</button></div>${linkedPage(c)}<div class="detail-layout"><section class="card feature-card"><div class="category">${daily ? 'SESSIONS ACHIEVED' : 'YOUR PROGRESS'}</div><div class="progress-number"><strong>${fmt(daily ? s.hitDays : s.total)} <small>/ ${fmt(daily ? s.required : s.target)} ${daily ? 'sessions' : esc(c.unit)}</small></strong><span>${Math.floor(s.progress * 100)}%</span></div><div class="track"><i style="width:${s.progress * 100}%"></i></div>${graph(c)}<p class="forecast">${s.completed ? '✓ Goal complete. You made it.' : daily ? `${s.hitDays} of ${s.required} required sessions met · ${s.missed} missed. Extra work doesn’t replace missed sessions.` : s.forecast ? `At your current pace, estimated finish: <b>${dateLabel(s.forecast)} ${s.forecast.slice(0, 4)}</b>.` : 'Log your first effort to see a finish forecast.'}</p><p class="help">${daily ? 'The chart shows total effort. Target days are counted separately.' : 'Forecast uses average effort per elapsed scheduled day, including today. It is an estimate, not a promised finish date.'}</p></section><div class="detail-grid"><div class="stat-box"><small>Remaining today</small><strong>${fmt(roundUp(s.due, c.unit))}</strong><small>${esc(c.unit)}${!s.scheduledToday ? ' · rest day' : s.weekDone ? ' · weekly quota met' : ''}</small></div><div class="stat-box"><small>${daily ? 'Missed sessions' : 'Still remaining'}</small><strong>${daily ? s.missed : fmt(s.remaining)}</strong><small>${daily ? 'Strict targets stay honest' : esc(c.unit) + (c.end < today() ? ' · deadline passed' : ' · total goal')}</small></div><div class="stat-box"><small>Current streak</small><strong>${s.streak}</strong><small>Scheduled days meeting original pace</small></div><div class="stat-box"><small>Daily average</small><strong>${fmt(s.average)}</strong><small>${esc(c.unit)} / elapsed scheduled day</small></div></div></div>${s.capacityShortfall > 0 && c.capacity && c.end >= today() ? '<p class="plan-warning">This deadline no longer fits your limits. Adjust the plan to choose a later date.</p>' : ''}<div class="detail-actions"><button class="primary" data-log="${esc(c.id)}">＋ Log progress</button>${!daily ? `<button class="secondary" data-plan="${esc(c.id)}">Adjust plan ↗</button>` : ''}<button class="secondary" data-repeat="${esc(c.id)}">Repeat challenge</button></div><div class="toolbar"><h2>Your consistency</h2><span>${cal.length} days shown</span></div><p class="help">Violet = target met · outlined = rest day. ${daily ? 'Weekly quotas can be met on any selected scheduled days.' : 'Daily markers use your original pace.'}</p><div class="calendar">${cal.join('')}</div><div class="toolbar"><h2>Your personal benchmark</h2><span>${family.length} ${family.length === 1 ? 'chapter' : 'chapters'}</span></div><div class="comparison"><div><span class="category">BEST SINGLE DAY</span><strong>${fmt(personalBest)} <small>${esc(c.unit)}</small></strong></div><div><span class="category">THIS CHAPTER</span><strong>${fmt(s.total)} <small>${esc(c.unit)} so far</small></strong></div></div>${family.length > 1 ? `<div class="table-wrap"><table><thead><tr><th>Chapter</th><th>Total ${esc(c.unit)}</th><th>Progress</th><th>Active days</th></tr></thead><tbody>${family.map((x) => `<tr><td><button class="text-button" data-detail="${esc(x.id)}">${dateRange(x)}</button></td><td>${fmt(stats(x).total)}</td><td>${Math.floor(stats(x).progress * 100)}%</td><td>${new Set(x.logs.map((l) => l.date)).size}</td></tr>`).join('')}</tbody></table></div>` : ''}<div class="toolbar"><h2>Activity log</h2><span>${c.logs.length} entries</span></div>${activityRows(logs().filter((l) => l.challenge.id === c.id))}${c.adjustments?.length ? `<div class="toolbar"><h2>Plan history</h2></div>${c.adjustments.map((a) => `<p class="help">${dateLabel(a.date)} · ${dateLabel(a.oldEnd)} → ${dateLabel(a.end)} · ${fmt(a.perSession)} ${esc(c.unit)} / scheduled day at revision</p>`).join('')}` : ''}<div class="brand-footer"><button class="text-button danger" data-delete-challenge="${esc(c.id)}">Delete challenge</button><b>by For The Wynne</b></div>`;
+  main.innerHTML = `<button class="back" data-action="back">← Your challenges</button><div class="detail-head"><div><div class="eyebrow">${daily ? 'STRICT SESSIONS' : 'FLEXIBLE TOTAL'} / ${s.status}</div><h1>${esc(c.name)}</h1><p>${dateRange(c)} · ${scheduleLabel(c)}</p></div><button class="secondary" data-edit="${esc(c.id)}">Edit</button></div>${linkedPage(c)}<div class="detail-layout"><section class="card feature-card"><div class="category">${daily ? 'SESSIONS ACHIEVED' : 'YOUR PROGRESS'}</div><div class="progress-number"><strong>${fmt(daily ? s.hitDays : s.total)} <small>/ ${fmt(daily ? s.required : s.target)} ${daily ? 'sessions' : esc(c.unit)}</small></strong><span>${Math.floor(s.progress * 100)}%</span></div><div class="track"><i style="width:${s.progress * 100}%"></i></div>${graph(c)}<p class="forecast">${s.completed ? '✓ Goal complete. You made it.' : daily ? `${s.hitDays} of ${s.required} required sessions met · ${s.missed} missed. Extra work doesn’t replace missed sessions.` : s.forecast ? `At your current pace, estimated finish: <b>${dateLabel(s.forecast)} ${s.forecast.slice(0, 4)}</b>.` : 'Log your first effort to see a finish forecast.'}</p><p class="help">${daily ? 'The chart shows total effort. Target days are counted separately.' : 'Forecast uses average effort per elapsed scheduled day, including today. It is an estimate, not a promised finish date.'}</p></section><div class="detail-grid"><div class="stat-box"><small>Remaining today</small><strong>${fmt(roundUp(s.due, c.unit))}</strong><small>${esc(c.unit)}${!s.scheduledToday ? ' · rest day' : s.weekDone ? ' · weekly quota met' : ''}</small></div><div class="stat-box"><small>${daily ? 'Missed sessions' : 'Still remaining'}</small><strong>${daily ? s.missed : fmt(s.remaining)}</strong><small>${daily ? 'Strict targets stay honest' : esc(c.unit) + (c.end < today() ? ' · deadline passed' : ' · total goal')}</small></div><div class="stat-box"><small>Current streak</small><strong>${s.streak}</strong><small>Scheduled days meeting original pace</small></div><div class="stat-box"><small>Daily average</small><strong>${fmt(s.average)}</strong><small>${esc(c.unit)} / elapsed scheduled day</small></div></div></div>${s.capacityShortfall > 0 && c.capacity && c.end >= today() ? '<p class="plan-warning">This deadline no longer fits your limits. Adjust the plan to choose a later date.</p>' : ''}<div class="detail-actions"><button class="primary" data-log="${esc(c.id)}">＋ Log progress</button>${!daily ? `<button class="secondary" data-plan="${esc(c.id)}">Adjust plan ↗</button>` : ''}<button class="secondary" data-repeat="${esc(c.id)}">Repeat challenge</button><button class="secondary" data-share="${esc(c.id)}">${s.completed ? 'Share your win ↗' : 'Share progress ↗'}</button></div><div class="toolbar"><h2>Your consistency</h2><span>${cal.length} days shown</span></div><p class="help">Violet = target met · outlined = rest day. ${daily ? 'Weekly quotas can be met on any selected scheduled days.' : 'Daily markers use your original pace.'}</p><div class="calendar">${cal.join('')}</div><div class="toolbar"><h2>Your personal benchmark</h2><span>${family.length} ${family.length === 1 ? 'chapter' : 'chapters'}</span></div><div class="comparison"><div><span class="category">BEST SINGLE DAY</span><strong>${fmt(personalBest)} <small>${esc(c.unit)}</small></strong></div><div><span class="category">THIS CHAPTER</span><strong>${fmt(s.total)} <small>${esc(c.unit)} so far</small></strong></div></div>${family.length > 1 ? `<div class="table-wrap"><table><thead><tr><th>Chapter</th><th>Total ${esc(c.unit)}</th><th>Progress</th><th>Active days</th></tr></thead><tbody>${family.map((x) => `<tr><td><button class="text-button" data-detail="${esc(x.id)}">${dateRange(x)}</button></td><td>${fmt(stats(x).total)}</td><td>${Math.floor(stats(x).progress * 100)}%</td><td>${new Set(x.logs.map((l) => l.date)).size}</td></tr>`).join('')}</tbody></table></div>` : ''}<div class="toolbar"><h2>Activity log</h2><span>${c.logs.length} entries</span></div>${activityRows(logs().filter((l) => l.challenge.id === c.id))}${c.adjustments?.length ? `<div class="toolbar"><h2>Plan history</h2></div>${c.adjustments.map((a) => `<p class="help">${dateLabel(a.date)} · ${dateLabel(a.oldEnd)} → ${dateLabel(a.end)} · ${fmt(a.perSession)} ${esc(c.unit)} / scheduled day at revision</p>`).join('')}` : ''}<div class="brand-footer"><button class="text-button danger" data-delete-challenge="${esc(c.id)}">Delete challenge</button><b>by For The Wynne</b></div>`;
 }
 function activity() {
   main.innerHTML =
@@ -748,9 +748,203 @@ function insights() {
 function settings() {
   const native = !!window.StrideAndroid;
   open(
-    `${title('Settings')}<div class="about-brand"><span class="product-mark">Z</span><div><strong>Zelo · by For The Wynne</strong><p>Turn effort into progress.</p></div></div><h3>Keep your progress safe</h3><div id="auto-backup-status"></div>${native ? '<button class="primary full" data-action="backup-setup">Set up automatic backup</button>' : '<p class="help">Automatic Drive/file backups are available in the Android app.</p>'}<details class="options-panel"><summary>Manual backup & restore</summary><button class="secondary full" data-action="export">Export a backup</button><button class="secondary full" data-action="import">Restore from a file</button><p class="help">Restoring replaces your current challenges. You’ll review the file before confirming.</p></details><h3>Make logging easier</h3>${native ? '<button class="secondary full" data-action="widget">Add home-screen widget</button><button class="secondary full" data-action="notifications">Notification settings</button>' : '<p class="help">Widgets and reminders are available on Android.</p>'}<p class="help">Set reminders inside a challenge’s Schedule & reminders. Delivery may be delayed by battery settings.</p><details class="options-panel"><summary>About Zelo</summary><p>Zelo is inspired by Zelos, the Greek spirit of zeal and emulation. Your benchmark is your own previous chapter.</p><p class="help">Independent software. Cleverly built. No health-data integrations.</p><p class="help"><a href="https://github.com/K33k0/zelo/blob/main/PRIVACY.md" data-external="https://github.com/K33k0/zelo/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy policy</a> · <a href="https://github.com/K33k0/zelo/security/policy" data-external="https://github.com/K33k0/zelo/security/policy" target="_blank" rel="noopener noreferrer">Report a security issue</a></p></details><div class="brand-footer"><span>Zelo 2.4.1</span><b>by For The Wynne</b></div>`,
+    `${title('Settings')}<div class="about-brand"><span class="product-mark">Z</span><div><strong>Zelo · by For The Wynne</strong><p>Turn effort into progress.</p></div></div><h3>Keep your progress safe</h3><div id="auto-backup-status"></div>${native ? '<button class="primary full" data-action="backup-setup">Set up automatic backup</button>' : '<p class="help">Automatic Drive/file backups are available in the Android app.</p>'}<details class="options-panel"><summary>Manual backup & restore</summary><button class="secondary full" data-action="export">Export a backup</button><button class="secondary full" data-action="import">Restore from a file</button><p class="help">Restoring replaces your current challenges. You’ll review the file before confirming.</p></details>${updateSection()}<h3>Make logging easier</h3>${native ? '<button class="secondary full" data-action="widget">Add home-screen widget</button><button class="secondary full" data-action="notifications">Notification settings</button>' : '<p class="help">Widgets and reminders are available on Android.</p>'}<p class="help">Set reminders inside a challenge’s Schedule & reminders. Delivery may be delayed by battery settings.</p><details class="options-panel"><summary>About Zelo</summary><p>Zelo is inspired by Zelos, the Greek spirit of zeal and emulation. Your benchmark is your own previous chapter.</p><p class="help">Independent software. Cleverly built. No health-data integrations.</p><p class="help"><a href="https://github.com/K33k0/zelo/blob/main/PRIVACY.md" data-external="https://github.com/K33k0/zelo/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy policy</a> · <a href="https://github.com/K33k0/zelo/security/policy" data-external="https://github.com/K33k0/zelo/security/policy" target="_blank" rel="noopener noreferrer">Report a security issue</a></p></details><div class="brand-footer"><span>Zelo 2.4.1</span><b>by For The Wynne</b></div>`,
   );
   updateBackupStatus();
+  const auto = $('#update-auto');
+  if (auto) auto.onchange = () => window.StrideAndroid?.setAutoUpdateCheck(auto.checked);
+}
+function updateInfo() {
+  try {
+    return window.StrideAndroid?.updateInfo ? JSON.parse(window.StrideAndroid.updateInfo()) : null;
+  } catch {
+    return null;
+  }
+}
+function updateSection() {
+  const info = updateInfo();
+  if (!info) return '';
+  if (!info.supported)
+    return `<h3>Updates</h3><p class="help">${info.store ? 'Zelo ' + esc(info.current) + ' · updates arrive through Google Play.' : 'Automatic updates are off for this build.'}</p>`;
+  return `<h3>Updates</h3><div id="update-status" role="status">${info.available ? updateReadyHtml(info.available) : `<p class="help">Zelo ${esc(info.current)}${info.busy ? ' · working…' : ''}</p>`}</div><button class="secondary full" data-action="update-check">Check for updates</button><label class="check-label"><input type="checkbox" id="update-auto" ${info.autoCheck ? 'checked' : ''}> Check for new versions automatically</label><p class="help">Updates come from Zelo’s GitHub releases and are verified before installing. Your progress stays on this device.</p>`;
+}
+function updateReadyHtml(r) {
+  return `<div class="backup-status"><strong>Zelo ${esc(r.version)} is available</strong>${r.notes ? `<p class="release-notes">${esc(r.notes)}</p>` : ''}<button class="primary full" data-action="update-install">Update now</button><button class="text-button" data-external="${esc(r.page)}">Release notes ↗</button></div>`;
+}
+window.updateStatus = (s) => {
+  const box = modal.open && $('#update-status');
+  if (s.state === 'available') {
+    if (box) box.innerHTML = updateReadyHtml(s.release);
+    else if (!modal.open)
+      open(
+        `${title('Update available')}<p>Zelo ${esc(s.release.version)} is ready. You’re on ${esc(updateInfo()?.current || 'an older version')}.</p>${s.release.notes ? `<p class="release-notes">${esc(s.release.notes)}</p>` : ''}<button class="primary full" data-action="update-install">Update now</button><button class="secondary full" data-action="close">Later</button><button class="text-button" data-update-skip="${esc(s.release.version)}">Skip this version</button>`,
+      );
+    return;
+  }
+  if (box) {
+    box.innerHTML = `<p class="help">${esc(s.message || (s.state === 'checking' ? 'Checking GitHub…' : ''))}</p>`;
+    if (s.state === 'error' && s.release) box.innerHTML += updateReadyHtml(s.release);
+  } else if (s.message) toast(s.message);
+};
+// ---- Sharing: a story-sized image plus a short caption, sent to any app the person picks.
+let pendingShare = null;
+function shareText(c, s) {
+  const daily = c.mode === 'daily';
+  if (s.completed)
+    return daily
+      ? `I completed “${c.name}”: ${s.hitDays} of ${s.required} sessions. 💪 #Zelo`
+      : `I completed “${c.name}”: ${fmt(s.total)} ${c.unit}! 💪 #Zelo`;
+  return daily
+    ? `${s.hitDays} of ${s.required} sessions done on “${c.name}”. ${Math.floor(s.progress * 100)}% there. #Zelo`
+    : `${fmt(s.total)} of ${fmt(s.target)} ${c.unit} on “${c.name}”. ${Math.floor(s.progress * 100)}% there. #Zelo`;
+}
+function wrapLines(ctx, text, width, max) {
+  const words = text.split(/\s+/),
+    lines = [];
+  let line = '';
+  for (const w of words) {
+    const next = line ? line + ' ' + w : w;
+    if (ctx.measureText(next).width > width && line) {
+      lines.push(line);
+      line = w;
+    } else line = next;
+  }
+  if (line) lines.push(line);
+  if (lines.length > max) {
+    lines.length = max;
+    lines[max - 1] = lines[max - 1].replace(/\s*\S*$/, '') + '…';
+  }
+  return lines;
+}
+async function shareCard(c, s) {
+  await document.fonts?.ready;
+  const W = 1080,
+    H = 1920,
+    canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d'),
+    daily = c.mode === 'daily',
+    pct = Math.max(0, Math.min(1, s.progress));
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#1b1650');
+  bg.addColorStop(0.55, '#0f1123');
+  bg.addColorStop(1, '#2a0f3d');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(W * 0.85, 160, 0, W * 0.85, 160, 700);
+  glow.addColorStop(0, '#7c3aed55');
+  glow.addColorStop(1, '#7c3aed00');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#a78bfa';
+  ctx.font = '700 40px Inter, sans-serif';
+  ctx.fillText(
+    s.completed ? 'CHALLENGE COMPLETE' : daily ? 'STRICT SESSIONS' : 'FLEXIBLE TOTAL',
+    W / 2,
+    260,
+  );
+  ctx.fillStyle = '#f4f5ff';
+  ctx.font = '800 92px Inter, sans-serif';
+  wrapLines(ctx, c.name, W - 160, 3).forEach((l, i) => ctx.fillText(l, W / 2, 390 + i * 104));
+  const cx = W / 2,
+    cy = 1010,
+    r = 300;
+  ctx.lineWidth = 46;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#ffffff14';
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.stroke();
+  const ring = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+  ring.addColorStop(0, '#7c3aed');
+  ring.addColorStop(1, '#ff2d87');
+  ctx.strokeStyle = ring;
+  if (pct > 0) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(pct, 0.005));
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#f4f5ff';
+  ctx.font = '800 150px Inter, sans-serif';
+  ctx.fillText(s.completed ? '✓' : `${Math.floor(pct * 100)}%`, cx, cy + 50);
+  ctx.fillStyle = '#a7a9c6';
+  ctx.font = '600 44px Inter, sans-serif';
+  ctx.fillText(
+    daily
+      ? `${s.hitDays} / ${s.required} sessions`
+      : `${fmt(s.total)} / ${fmt(s.target)} ${c.unit}`,
+    cx,
+    cy + 130,
+  );
+  const stats2 = [
+    s.streak > 0
+      ? [String(s.streak), 'day streak']
+      : [String(new Set(c.logs.map((l) => l.date)).size), 'active days'],
+    [daily ? String(s.hitDays) : fmt(s.total), daily ? 'sessions' : c.unit],
+    [s.completed ? '🏁' : String(s.remainingDays), s.completed ? 'finished' : 'days left'],
+  ];
+  stats2.forEach(([v, label], i) => {
+    const x = 210 + i * 330;
+    ctx.fillStyle = '#ffffff0d';
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(x - 140, 1440, 280, 200, 36) : ctx.rect(x - 140, 1440, 280, 200);
+    ctx.fill();
+    ctx.fillStyle = '#f4f5ff';
+    ctx.font = '800 64px Inter, sans-serif';
+    ctx.fillText(wrapLines(ctx, v, 250, 1)[0], x, 1540);
+    ctx.fillStyle = '#a7a9c6';
+    ctx.font = '600 32px Inter, sans-serif';
+    ctx.fillText(wrapLines(ctx, label, 250, 1)[0], x, 1595);
+  });
+  ctx.fillStyle = '#f4f5ff';
+  ctx.font = '800 56px Inter, sans-serif';
+  ctx.fillText('zelo', W / 2, 1790);
+  ctx.fillStyle = '#a7a9c6';
+  ctx.font = '500 30px Inter, sans-serif';
+  ctx.fillText('by For The Wynne', W / 2, 1838);
+  return canvas;
+}
+async function shareChallenge(id) {
+  const c = challenges.find((x) => x.id === id);
+  if (!c) return;
+  const s = stats(c),
+    canvas = await shareCard(c, s);
+  pendingShare = { name: c.name, text: shareText(c, s), data: canvas.toDataURL('image/png') };
+  open(
+    `${title(s.completed ? 'Share your win' : 'Share your progress')}<img class="share-preview" src="${pendingShare.data}" alt="Share card for ${esc(c.name)}"><p class="help">Shows the challenge name and progress only, never your notes. Pick Instagram, Snapchat or any app on the next screen.</p><button class="primary full" data-action="share-send">Share ↗</button>`,
+  );
+}
+window.shareFailed = () => toast('Couldn’t open sharing. Try again.');
+async function sendShare() {
+  const p = pendingShare;
+  if (!p) return;
+  const base64 = p.data.split(',')[1];
+  if (window.StrideAndroid?.shareImage) {
+    window.StrideAndroid.shareImage(base64, p.text);
+    return;
+  }
+  try {
+    const blob = await (await fetch(p.data)).blob(),
+      file = new File([blob], 'zelo-progress.png', { type: 'image/png' });
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file], text: p.text });
+      return;
+    }
+  } catch (e) {
+    if (e?.name === 'AbortError') return;
+  }
+  const a = document.createElement('a');
+  a.href = p.data;
+  a.download = 'zelo-progress.png';
+  a.click();
+  try {
+    await navigator.clipboard?.writeText(p.text);
+    toast('Image saved and caption copied. Post it anywhere.');
+  } catch {
+    toast('Image saved. Post it anywhere.');
+  }
 }
 function updateBackupStatus() {
   const box = $('#auto-backup-status');
@@ -964,6 +1158,8 @@ document.addEventListener('click', (e) => {
   if (d.edit) challengeForm(d.edit);
   if (d.plan) planForm(d.plan);
   if (d.repeat) repeatForm(d.repeat);
+  if (d.share) shareChallenge(d.share);
+  if (d.action === 'share-send') sendShare();
   if (d.template) challengeForm(null, d.template);
   if (d.editLog) logForm(d.cid, d.editLog);
   if (d.add)
@@ -1027,6 +1223,15 @@ document.addEventListener('click', (e) => {
   if (d.action === 'import') {
     if (window.StrideAndroid) window.StrideAndroid.importData();
     else $('#import-file').click();
+  }
+  if (d.action === 'update-check') window.StrideAndroid?.checkForUpdates();
+  if (d.action === 'update-install') {
+    if (!$('#update-status')) settings();
+    window.StrideAndroid?.installUpdate();
+  }
+  if (d.updateSkip) {
+    window.StrideAndroid?.skipUpdate(d.updateSkip);
+    close();
   }
   if (d.action === 'widget') window.StrideAndroid?.pinWidget();
   if (d.action === 'notifications') window.StrideAndroid?.notificationSettings();
