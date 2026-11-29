@@ -2,7 +2,7 @@
 
 **Turn effort into progress.** An offline Android challenge planner built around the question: “What do I need to do today to finish on time?”
 
-**Current version: 2.5.0.** In-app updates from GitHub and progress sharing; see [the 2.5.0 notes](RELEASE-2.5.0.md).
+**Current version: 2.5.1.** Fixes the Activity challenge filter; see [the 2.5.1 notes](RELEASE-2.5.1.md). In-app updates and progress sharing arrived in [2.5.0](RELEASE-2.5.0.md).
 
 <p>
   <img src="docs/screenshots/today.png" alt="Today screen showing remaining work for each challenge" width="190">
