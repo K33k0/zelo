@@ -16,6 +16,10 @@ Making the repository public does not make the source open source. LICENSE reser
 6. Prepare a publicly accessible privacy-policy page, accurate Data safety answers, content rating, screenshots, accessibility checks, store description and support details. The repository privacy policy describes today's app; revisit it if billing, crash reporting, analytics or other services are added. Complete any testing or developer-verification requirements shown for your account in Play Console.
 7. Test the actual production bundle on devices, including clean install, export/restore, reminders, widgets, backups and purchase/restore behavior if paid features are introduced. Use internal/closed testing before public rollout.
 
+## GitHub self-updater must stay out of the Play build
+
+The GitHub APK updates itself from GitHub Releases (`AppUpdater`). It already switches off at runtime when Google Play installed the app, but Play policy also restricts the `REQUEST_INSTALL_PACKAGES` permission and self-updating code. The production Play configuration must therefore set `buildConfigField 'boolean', 'GITHUB_UPDATES', 'false'` and remove `REQUEST_INSTALL_PACKAGES` from its merged manifest (for example with `tools:node="remove"` in a Play-only manifest). Keep `INTERNET` only if something else needs it.
+
 ## Decisions needed before implementation
 
 The developer account/publisher identity, permanent package name and paid-download versus paid-feature model are product/account decisions. This document prepares the route without registering a name, creating billing commitments, generating an unmanaged production key or submitting an app on your behalf.

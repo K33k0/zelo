@@ -6,7 +6,7 @@ try {
     if (!(Test-Path $jsonJar)) { throw 'Missing org.json dependency. Run ./scripts/setup.ps1 first.' }
     node scripts/native-fixtures.js
     if ($LASTEXITCODE -ne 0) { throw 'Native fixture generation failed.' }
-    & (Join-Path $javaBin 'javac.exe') -encoding UTF-8 -cp $jsonJar -d .tools/native-tests app/src/main/java/com/stride/challenges/GoalEngine.java app/src/main/java/com/stride/challenges/ReminderPolicy.java app/src/main/java/com/stride/challenges/ReminderMessages.java app/src/main/java/com/stride/challenges/BackupArchive.java tests/native/EngineParity.java tests/native/ReminderBackupTest.java tests/native/ReminderCopyTest.java
+    & (Join-Path $javaBin 'javac.exe') -encoding UTF-8 -cp $jsonJar -d .tools/native-tests app/src/main/java/com/stride/challenges/GoalEngine.java app/src/main/java/com/stride/challenges/ReminderPolicy.java app/src/main/java/com/stride/challenges/ReminderMessages.java app/src/main/java/com/stride/challenges/BackupArchive.java app/src/main/java/com/stride/challenges/UpdatePolicy.java tests/native/EngineParity.java tests/native/ReminderBackupTest.java tests/native/ReminderCopyTest.java tests/native/UpdatePolicyTest.java
     if ($LASTEXITCODE -ne 0) { throw 'Native test compilation failed.' }
     & (Join-Path $javaBin 'java.exe') -cp "$jsonJar;.tools/native-tests" EngineParity .tools/native-tests/fixtures.json
     if ($LASTEXITCODE -ne 0) { throw 'Native calculation parity failed.' }
@@ -14,4 +14,6 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Reminder/backup tests failed.' }
     & (Join-Path $javaBin 'java.exe') -cp "$jsonJar;.tools/native-tests" ReminderCopyTest
     if ($LASTEXITCODE -ne 0) { throw 'Reminder message tests failed.' }
+    & (Join-Path $javaBin 'java.exe') -cp "$jsonJar;.tools/native-tests" UpdatePolicyTest
+    if ($LASTEXITCODE -ne 0) { throw 'Update policy tests failed.' }
 } finally {Pop-Location}

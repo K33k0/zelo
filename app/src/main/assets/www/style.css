@@ -1721,3 +1721,18 @@ th {
     margin-left: 5px;
   }
 }
+.release-notes {
+  max-height: 10rem;
+  overflow: auto;
+  white-space: pre-line;
+  font-size: 0.85rem;
+  color: var(--muted, inherit);
+}
+.share-preview {
+  display: block;
+  width: min(100%, 15rem);
+  aspect-ratio: 9 / 16;
+  margin: 0 auto 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2.5rem #0008;
+}
