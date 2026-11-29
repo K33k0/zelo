@@ -1,4 +1,4 @@
-# Zelo 2.5.1
+# Zelo 2.5.2
 
 - Fixed the challenge filter on the Activity screen. Picking a challenge from the dropdown used to flash the screen and jump back to All challenges. Your choice now stays put, including when you switch away from the app and come back.
 
