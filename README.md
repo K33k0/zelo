@@ -4,6 +4,16 @@
 
 **Current version: 2.5.0.** In-app updates from GitHub and progress sharing; see [the 2.5.0 notes](RELEASE-2.5.0.md).
 
+<p>
+  <img src="docs/screenshots/today.png" alt="Today screen showing remaining work for each challenge" width="190">
+  <img src="docs/screenshots/challenge-detail.png" alt="Challenge detail with progress, forecast and remaining work" width="190">
+  <img src="docs/screenshots/insights.png" alt="Insights weekly review and effort by time of day" width="190">
+  <img src="docs/screenshots/share-card.png" alt="Share card preview for posting progress" width="190">
+  <img src="docs/screenshots/settings-updates.png" alt="Settings with in-app updates from GitHub" width="190">
+</p>
+
+Screenshots: Zelo 2.5.0 on Android.
+
 **2.3.2:** Recovery, backwards-clock handling and capacity-aware calendar fixes are described in [the 2.3.2 notes](RELEASE-2.3.2.md).
 
 **2.3.1:** Custom challenges start with a blank Unit field so its example placeholder is visible. Templates and existing challenges retain their units. [Neutral wording, rotating placeholders, cheeky reminders and weekly-review corrections](RELEASE-2.3.md). Reminders still require explicit opt-in and outstanding work.
