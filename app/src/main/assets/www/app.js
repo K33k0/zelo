@@ -439,7 +439,123 @@ function saveLog(c, amount, date, note = '', id = null, time = localTime()) {
     logs: exists ? c.logs.map((l) => (l.id === id ? entry : l)) : [...c.logs, entry],
   };
   validateChallenge(next);
-  return persist(challenges.map((x) => (x.id === c.id ? next : x)));
+  const wasComplete = stats(c).completed;
+  const saved = persist(challenges.map((x) => (x.id === c.id ? next : x)));
+  // Callers close the dialog and re-render synchronously, so celebrate right after.
+  if (saved && !wasComplete && stats(next).completed) setTimeout(() => celebrate(c.id), 0);
+  return saved;
+}
+function celebrate(id) {
+  const c = challenges.find((x) => x.id === id);
+  if (!c) return;
+  document.querySelector('.celebration')?.remove();
+  const s = stats(c),
+    daily = c.mode !== 'total',
+    finalValue = daily ? s.hitDays : s.total,
+    days = new Set(c.logs.map((l) => l.date)).size,
+    reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = document.createElement('div');
+  el.className = 'celebration';
+  el.setAttribute('role', 'alertdialog');
+  el.setAttribute('aria-label', `Challenge complete: ${c.name}`);
+  el.innerHTML = `<canvas aria-hidden="true"></canvas><div class="celebration-card"><div class="celebration-rays" aria-hidden="true"></div><div class="celebration-trophy" aria-hidden="true">🏆</div><div class="celebration-eyebrow">CHALLENGE COMPLETE</div><h2>${esc(c.name)}</h2><div class="celebration-number"><strong>0</strong><small>${daily ? 'sessions' : esc(c.unit)}</small></div><div class="celebration-stats"><span><b>${days}</b> active ${days === 1 ? 'day' : 'days'}</span><span><b>${c.logs.length}</b> ${c.logs.length === 1 ? 'entry' : 'entries'}</span><span><b>${s.streak}</b> streak</span></div><p>You said you would. You did. That’s who you are now.</p><button class="primary full" data-celebrate-share>Share your win ↗</button><button class="text-button" data-celebrate-close>Keep going</button></div>`;
+  document.body.append(el);
+  const finish = () => {
+    el.classList.add('leaving');
+    setTimeout(() => el.remove(), 300);
+  };
+  el.querySelector('[data-celebrate-close]').onclick = finish;
+  el.querySelector('[data-celebrate-share]').onclick = () => {
+    finish();
+    shareChallenge(id);
+  };
+  el.querySelector('[data-celebrate-share]').focus();
+  navigator.vibrate?.([40, 70, 40, 70, 40, 120, 220]);
+  // Count the headline number up.
+  const num = el.querySelector('.celebration-number strong');
+  const t0 = performance.now(),
+    dur = reduce ? 0 : 1400;
+  (function tick(t) {
+    const p = dur ? Math.min(1, (t - t0) / dur) : 1;
+    num.textContent = fmt(Math.round(finalValue * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) requestAnimationFrame(tick);
+    else num.textContent = fmt(finalValue);
+  })(t0);
+  if (!reduce) confetti(el.querySelector('canvas'));
+}
+function confetti(canvas) {
+  const ctx = canvas.getContext('2d'),
+    dpr = devicePixelRatio || 1,
+    colors = ['#7c3aed', '#a78bfa', '#ff2d87', '#4338ca', '#fbbf24', '#f4f5ff', '#34d399'];
+  const W = innerWidth,
+    H = innerHeight;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+  const parts = [];
+  const burst = (x, y, n, angle, spread, speed) => {
+    for (let i = 0; i < n; i++) {
+      const a = angle + (Math.random() - 0.5) * spread,
+        v = speed * (0.55 + Math.random() * 0.6);
+      parts.push({
+        x,
+        y,
+        vx: Math.cos(a) * v,
+        vy: Math.sin(a) * v,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 10,
+        r: Math.random() * 6.3,
+        vr: (Math.random() - 0.5) * 0.4,
+        c: colors[(Math.random() * colors.length) | 0],
+        round: Math.random() < 0.25,
+        life: 0,
+      });
+    }
+  };
+  const up = -Math.PI / 2;
+  burst(W / 2, H * 0.42, 160, up, Math.PI * 2, 15);
+  setTimeout(() => {
+    burst(0, H, 110, up + 0.55, 0.7, 24);
+    burst(W, H, 110, up - 0.55, 0.7, 24);
+  }, 250);
+  setTimeout(() => burst(W / 2, H, 140, up, 0.9, 26), 900);
+  let last = performance.now();
+  const born = last;
+  (function frame(t) {
+    if (!canvas.isConnected) return;
+    const dt = Math.min(2, (t - last) / 16.7);
+    last = t;
+    ctx.clearRect(0, 0, W, H);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.vy += 0.35 * dt;
+      p.vx *= Math.pow(0.985, dt);
+      p.vy *= Math.pow(0.985, dt);
+      p.x += p.vx * dt + Math.sin(p.life / 8) * 0.6;
+      p.y += p.vy * dt;
+      p.r += p.vr * dt;
+      p.life += dt;
+      if (p.y > H + 40 || p.life > 400) {
+        parts.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.r);
+      ctx.fillStyle = p.c;
+      if (p.round) {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.w / 2, 0, 6.3);
+        ctx.fill();
+      } else {
+        // Flip by squashing on one axis to fake a 3D tumble.
+        ctx.scale(1, Math.cos(p.life / 5));
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      }
+      ctx.restore();
+    }
+    if (parts.length || t - born < 1500) requestAnimationFrame(frame);
+  })(last);
 }
 function quickLog(id) {
   const c = challenges.find((c) => c.id === id);
