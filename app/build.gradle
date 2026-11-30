@@ -11,8 +11,8 @@ android {
         applicationId 'com.stride.challenges'
         minSdk 26
         targetSdk 35
-        versionCode 13
-        versionName '2.5.2'
+        versionCode 14
+        versionName '2.6.0'
         // GitHub-distributed builds update themselves from GitHub Releases (never when a store
         // installed them). A future Play build must set this false and drop the related permissions.
         buildConfigField 'boolean', 'GITHUB_UPDATES', 'true'
